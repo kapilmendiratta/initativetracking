@@ -101,3 +101,9 @@ export function withFlash(path: string, flash: { msg?: string; error?: string })
 export function safePath(v: string, fallback: string) {
   return v.startsWith("/") && !v.startsWith("//") ? v : fallback;
 }
+
+/** Hides the placeholder address given to people who sign in with a username only. */
+export function shownEmail(email: string | null | undefined) {
+  if (!email || email.endsWith("@no-email.invalid")) return "No email";
+  return email;
+}

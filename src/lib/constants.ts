@@ -42,3 +42,7 @@ export const ROLE_LABEL: Record<string, string> = {
   manager: "Manager",
   member: "Team member",
 };
+
+/** People without a real email get a hidden placeholder address on this domain (Supabase logins need an email). */
+export const NO_EMAIL_DOMAIN = "no-email.invalid";
+export const USERNAME_RULE = /^[a-z0-9._-]{3,40}$/;

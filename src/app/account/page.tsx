@@ -3,6 +3,7 @@ import { Flash } from "@/components/Flash";
 import { SubmitButton } from "@/components/SubmitButton";
 import { requireRole } from "@/lib/auth";
 import { ROLE_LABEL } from "@/lib/constants";
+import { shownEmail } from "@/lib/format";
 import { changePassword } from "./actions";
 
 export default async function AccountPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -12,7 +13,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
     <AppShell me={me} active="/account">
       <div>
         <h1>Account</h1>
-        <p className="muted" style={{ marginTop: 6 }}>{me.full_name} · {me.email} · {ROLE_LABEL[me.role]}</p>
+        <p className="muted" style={{ marginTop: 6 }}>{me.full_name} · {me.username} · {shownEmail(me.email)} · {ROLE_LABEL[me.role]}</p>
       </div>
       {sp.reset ? <div className="flash ok" role="status">You&apos;re signed in. Choose a new password below.</div> : null}
       <Flash sp={sp} />

@@ -1,4 +1,4 @@
-# Team Tracker
+# Team Performance Tracker
 
 A web app for managers to keep one running record of their team's work, for 1:1s, monthly progress, year-end evaluations, training and highlights for leadership.
 
@@ -15,15 +15,15 @@ Setup takes about 20 minutes and has four parts: Supabase, GitHub, Vercel, then 
 ## 1. Set up Supabase (database and logins)
 
 1. Go to <https://supabase.com>, sign in and click **New project**. Pick a name (for example `team-tracker`), set a database password (save it somewhere safe) and choose a region near your team. Wait for the project to finish setting up.
-2. **Create the tables.** In the left menu open **SQL Editor**, click **New query**, open the file `supabase/migrations/0001_init.sql` from this folder, copy all of it, paste it in, and click **Run**. You should see "Success. No rows returned".
+2. **Create the tables.** In the left menu open **SQL Editor**, click **New query**, open the file `supabase/migrations/0001_init.sql` from this folder, copy all of it, paste it in, and click **Run**. You should see "Success. No rows returned". Then do the same with `supabase/migrations/0002_usernames.sql` (it adds usernames for signing in).
 3. **Turn off public sign-up.** Only the admin should create logins. Open **Authentication > Sign In / Providers** and switch off **Allow new users to sign up**. Leave the **Email** provider on.
 4. **Create your admin login.**
    1. Open **Authentication > Users**, click **Add user > Create new user**, enter your email and a password, tick **Auto Confirm User**, and click **Create user**.
-   2. Go back to **SQL Editor > New query**, paste this, change the email and name to yours, and click **Run**:
+   2. Go back to **SQL Editor > New query**, paste this, change the email, name and username to yours, and click **Run**:
 
       ```sql
-      insert into public.profiles (id, email, full_name, role)
-      select id, email, 'Your Name', 'admin'
+      insert into public.profiles (id, email, full_name, role, username)
+      select id, email, 'Your Name', 'admin', 'admin'
       from auth.users
       where email = 'you@example.com';
       ```
@@ -65,14 +65,16 @@ Check that the repository's main page shows `package.json`, `README.md` and the 
 
 ## 4. First sign-in
 
-1. Open your Vercel address and sign in with the admin email and password from step 1.
-2. Under **Add a person**, create each **manager** first.
+1. Open your Vercel address and sign in with the admin username (for example `admin`) and the password from step 1.
+2. Under **Add a person**, create each **manager** first. Everyone gets a username to sign in with; email is optional.
 3. Then create each **team member** and choose who they report to.
 4. Each time, the app shows a **temporary password once**. Send it to the person privately (for example in Teams chat, not in the same email as the link). They sign in and change it under **Account**.
 
 If someone forgets their password, the admin can click **Reset password** next to their name to get a new temporary one.
 
-> **About "Forgot your password?" emails:** Supabase's built-in email service only delivers to members of your Supabase organization and only a few emails an hour. For self-service reset emails to reach everyone, add your company's email server under Supabase **Authentication > Emails > SMTP Settings**. Until then, use the admin's **Reset password** button.
+The admin can also change anyone's name, job title, username or email with **Edit details**.
+
+> **Upgrading an existing install to usernames:** run `supabase/migrations/0002_usernames.sql` once in the SQL Editor *before* uploading the new code. It gives everyone a username made from their email (anita.lee@company.com becomes `anita.lee`) and lists them at the end.
 
 ---
 
@@ -97,7 +99,7 @@ These were chosen as placeholders. Each is a small edit to `src/lib/constants.ts
 
 - **Activity categories:** Project delivery, Process improvement, Mentoring, Training, Recognition (`CATEGORIES`).
 - **Rating scale:** 1 to 5, Needs improvement to Outstanding (`RATINGS`). Ratings can be set for the full year or per quarter.
-- **Login:** email and password. Google or Microsoft sign-in can be added later in Supabase.
+- **Login:** username and password (usernames are looked up on the server; email is optional). Google or Microsoft sign-in can be added later in Supabase.
 - **Admin and ratings:** the admin can't see ratings. To change this, the `ratings` policies in the SQL file need an `or public.is_admin()` added.
 
 To change a file after the first upload: open it on GitHub, click the pencil icon, edit, and **Commit changes**. Vercel redeploys automatically in about a minute. For a set of updated files, use **Add file > Upload files** in the same folder and commit; files with the same name are replaced.
@@ -106,6 +108,7 @@ To change a file after the first upload: open it on GitHub, click the pencil ico
 
 ```
 supabase/migrations/0001_init.sql   Database tables and access rules (run once in Supabase)
+supabase/migrations/0002_usernames.sql  Usernames for sign-in (run once, after 0001)
 src/lib/constants.ts                Categories, rating scale and other lists
 src/app/admin/                      Admin portal
 src/app/team/                       Manager pages: team, member profile, leadership report

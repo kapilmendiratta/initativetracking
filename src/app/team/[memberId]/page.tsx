@@ -11,7 +11,7 @@ import { CategoryBars } from "@/components/YearSummary";
 import { requireRole } from "@/lib/auth";
 import { loadYear } from "@/lib/data";
 import { MONTHS, MONTHS_LONG, RATINGS, RATING_PERIODS, REC_STATUS_LABEL } from "@/lib/constants";
-import { fmtDate, monthOf, pickMonth, pickYear, safeUrl, today } from "@/lib/format";
+import { fmtDate, monthOf, pickMonth, pickYear, safeUrl, shownEmail, today } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import type { Activity, OneOnOne, Profile, Rating, Recommendation } from "@/lib/types";
 import {
@@ -66,7 +66,7 @@ export default async function MemberPage({
         <Avatar id={member.id} name={member.full_name} large />
         <div style={{ flex: "1 1 200px" }}>
           <h1 style={{ fontSize: 24 }}>{member.full_name}</h1>
-          <div className="muted" style={{ marginTop: 2 }}>{member.job_title || "Team member"} · {member.email}</div>
+          <div className="muted" style={{ marginTop: 2 }}>{member.job_title || "Team member"} · {shownEmail(member.email)}</div>
         </div>
         <div className="row-c small muted" style={{ gap: 24 }}>
           <div><div style={{ fontSize: 22, fontWeight: 700, color: "var(--ink)" }}>{activities.length}</div>activities in {year}</div>

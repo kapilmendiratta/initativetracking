@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signIn } from "./actions";
 import { BrandMark } from "@/components/BrandMark";
@@ -24,12 +23,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <BrandMark large />
         </div>
         <h1 className="auth-title">Sign in</h1>
-        <p className="muted">Sign in with the email and password your admin gave you.</p>
+        <p className="muted">Sign in with the username and password your admin gave you.</p>
         {error ? <div role="alert" className="flash err">{error}</div> : null}
         <form action={signIn} className="stack-sm">
           <label className="lbl">
-            Work email
-            <input className="fld" type="email" name="email" autoComplete="username" required />
+            Username
+            <input className="fld" type="text" name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required />
           </label>
           <label className="lbl">
             Password
@@ -37,7 +36,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </label>
           <SubmitButton pendingText="Signing in…">Sign in</SubmitButton>
         </form>
-        <Link href="/forgot-password" className="small">Forgot your password?</Link>
+        <p className="small muted">Forgot your password? Ask your admin to reset it.</p>
       </div>
     </div>
   );

@@ -4,7 +4,9 @@ import { SubmitButton } from "@/components/SubmitButton";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
-import { assignManager, setActive } from "./actions";
+import { NO_EMAIL_DOMAIN } from "@/lib/constants";
+import { shownEmail } from "@/lib/format";
+import { assignManager, setActive, updateProfile } from "./actions";
 import { CreateUserForm, ResetPasswordButton } from "./AdminForms";
 
 function ActiveToggle({ p, me }: { p: Profile; me: Profile }) {
@@ -17,6 +19,34 @@ function ActiveToggle({ p, me }: { p: Profile; me: Profile }) {
         {p.active ? "Deactivate" : "Reactivate"}
       </SubmitButton>
     </form>
+  );
+}
+
+function EditDetails({ p }: { p: Profile }) {
+  return (
+    <details className="inline">
+      <summary className="btn2">Edit details</summary>
+      <form action={updateProfile} className="stack-sm edit-form">
+        <input type="hidden" name="id" value={p.id} />
+        <label className="lbl">
+          Full name
+          <input className="fld" name="full_name" required maxLength={120} defaultValue={p.full_name} />
+        </label>
+        <label className="lbl">
+          Job title <span className="hint">Optional</span>
+          <input className="fld" name="job_title" maxLength={120} defaultValue={p.job_title ?? ""} />
+        </label>
+        <label className="lbl">
+          Username <span className="hint">Used to sign in. Lowercase letters, numbers, . - _</span>
+          <input className="fld" name="username" required maxLength={40} pattern="[a-z0-9._\-]{3,40}" autoCapitalize="none" spellCheck={false} defaultValue={p.username ?? ""} />
+        </label>
+        <label className="lbl">
+          Work email <span className="hint">Optional</span>
+          <input className="fld" type="email" name="email" maxLength={200} defaultValue={p.email.endsWith(`@${NO_EMAIL_DOMAIN}`) ? "" : p.email} />
+        </label>
+        <div><SubmitButton className="btn2" pendingText="Saving…">Save changes</SubmitButton></div>
+      </form>
+    </details>
   );
 }
 
@@ -49,16 +79,16 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <div className="tablewrap">
           <table className="t">
             <thead>
-              <tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Team size</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+              <tr><th scope="col">Name</th><th scope="col">Login</th><th scope="col">Team size</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
             </thead>
             <tbody>
               {managers.map((m) => (
                 <tr key={m.id}>
                   <th scope="row"><strong>{m.full_name}</strong><div className="sub">{m.job_title}</div></th>
-                  <td>{m.email}</td>
+                  <td><strong>{m.username}</strong><div className="sub">{shownEmail(m.email)}</div></td>
                   <td>{members.filter((p) => p.manager_id === m.id).length}</td>
                   <td>{m.active ? <span className="chip ok">Active</span> : <span className="chip grey">Deactivated</span>}</td>
-                  <td><div className="row-c"><ResetPasswordButton id={m.id} /><ActiveToggle p={m} me={me} /></div></td>
+                  <td><div className="row-c actions"><EditDetails p={m} /><ResetPasswordButton id={m.id} /><ActiveToggle p={m} me={me} /></div></td>
                 </tr>
               ))}
             </tbody>
@@ -72,13 +102,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <div className="tablewrap">
           <table className="t">
             <thead>
-              <tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Manager</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+              <tr><th scope="col">Name</th><th scope="col">Login</th><th scope="col">Manager</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
             </thead>
             <tbody>
               {members.map((p) => (
                 <tr key={p.id}>
                   <th scope="row"><strong>{p.full_name}</strong><div className="sub">{p.job_title}</div></th>
-                  <td>{p.email}</td>
+                  <td><strong>{p.username}</strong><div className="sub">{shownEmail(p.email)}</div></td>
                   <td>
                     <form action={assignManager} className="row-c">
                       <input type="hidden" name="member_id" value={p.id} />
@@ -94,7 +124,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                     {!p.manager_id ? <span className="chip warn" style={{ marginTop: 6 }}>Unassigned</span> : null}
                   </td>
                   <td>{p.active ? <span className="chip ok">Active</span> : <span className="chip grey">Deactivated</span>}</td>
-                  <td><div className="row-c"><ResetPasswordButton id={p.id} /><ActiveToggle p={p} me={me} /></div></td>
+                  <td><div className="row-c actions"><EditDetails p={p} /><ResetPasswordButton id={p.id} /><ActiveToggle p={p} me={me} /></div></td>
                 </tr>
               ))}
             </tbody>
@@ -107,14 +137,14 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <h2>Admins ({admins.length})</h2>
         <div className="tablewrap">
           <table className="t">
-            <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+            <thead><tr><th scope="col">Name</th><th scope="col">Login</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
             <tbody>
               {admins.map((a) => (
                 <tr key={a.id}>
                   <th scope="row"><strong>{a.full_name}</strong></th>
-                  <td>{a.email}</td>
+                  <td><strong>{a.username}</strong><div className="sub">{shownEmail(a.email)}</div></td>
                   <td>{a.active ? <span className="chip ok">Active</span> : <span className="chip grey">Deactivated</span>}</td>
-                  <td><ActiveToggle p={a} me={me} /></td>
+                  <td><div className="row-c actions"><EditDetails p={a} /><ActiveToggle p={a} me={me} /></div></td>
                 </tr>
               ))}
             </tbody>

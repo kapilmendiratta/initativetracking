@@ -9,6 +9,7 @@ function Result({ r }: { r: AdminResult }) {
       <span>{r.message}</span>
       {r.password ? (
         <span className="stack-sm">
+          {r.username ? <span>Username: <strong>{r.username}</strong></span> : null}
           {r.email ? <span>Email: <strong>{r.email}</strong></span> : null}
           <span>Temporary password: <span className="secret">{r.password}</span></span>
           <span className="tiny">This is shown only once.</span>
@@ -50,8 +51,12 @@ export function CreateUserForm({ managers }: { managers: { id: string; full_name
           <input className="fld" name="full_name" required maxLength={120} placeholder="First and last name" />
         </label>
         <label className="lbl">
-          Work email
-          <input className="fld" type="email" name="email" required maxLength={200} placeholder="name@company.com" />
+          Username <span className="hint">Used to sign in. Lowercase, e.g. anita.lee</span>
+          <input className="fld" name="username" required maxLength={40} pattern="[a-z0-9._\-]{3,40}" autoCapitalize="none" spellCheck={false} />
+        </label>
+        <label className="lbl">
+          Work email <span className="hint">Optional</span>
+          <input className="fld" type="email" name="email" maxLength={200} placeholder="name@company.com" />
         </label>
         <label className="lbl">
           Job title <span className="hint">Optional</span>

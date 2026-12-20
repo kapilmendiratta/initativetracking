@@ -3,6 +3,7 @@ export type Role = "admin" | "manager" | "member";
 export type Profile = {
   id: string;
   email: string;
+  username: string;
   full_name: string;
   job_title: string | null;
   role: Role;

@@ -165,6 +165,8 @@ details.inline[open] > summary { margin-bottom: 10px; }
 .item { padding: 12px 0; border-top: 1px solid var(--line-2); }
 .item:first-child { border-top: 0; }
 .pre { white-space: pre-wrap; }
+.actions { align-items: flex-start; }
+.edit-form { min-width: 240px; padding: 12px; background: var(--bg); border-radius: 12px; }
 
 /* Login */
 .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 55%, var(--sky) 100%); border-top: 4px solid var(--orange); }

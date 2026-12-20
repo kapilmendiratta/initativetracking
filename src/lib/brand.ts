@@ -5,6 +5,6 @@
  * then set LOGO_SRC below to "/logo.png" (or "/logo.svg"). Leave it empty to show
  * the text wordmark instead.
  */
-export const APP_NAME = "Team Tracker";
+export const APP_NAME = "Team Performance Tracker";
 export const LOGO_SRC = "";
 export const LOGO_ALT = "Company logo";
