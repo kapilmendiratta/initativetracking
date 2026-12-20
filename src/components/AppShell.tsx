@@ -3,6 +3,7 @@ import type { Profile } from "@/lib/types";
 import { ROLE_LABEL } from "@/lib/constants";
 import { avatarColor, initials } from "@/lib/format";
 import { signOut } from "@/app/login/actions";
+import { BrandMark } from "./BrandMark";
 
 const NAV: Record<Profile["role"], { href: string; label: string }[]> = {
   admin: [{ href: "/admin", label: "Managers & teams" }],
@@ -21,14 +22,10 @@ export function AppShell({ me, active, children }: { me: Profile; active: string
   return (
     <>
       <header className="topbar">
-        <Link href="/" className="brand">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7FD1C7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="4" />
-            <path d="M8 12l3 3 5-6" />
-          </svg>
-          Team Tracker
+        <Link href="/" className="brand" aria-label="Home">
+          <BrandMark />
         </Link>
-        <div className="row-c">
+        <div className="row-c topbar-actions">
           <Link href="/account" className="linkbtn">Account</Link>
           <form action={signOut}>
             <button className="linkbtn" type="submit">Sign out</button>

@@ -53,7 +53,7 @@ export function initials(name: string) {
     .join("");
 }
 
-const AVATAR_COLORS = ["#0F5C63", "#9A4A12", "#5B3C99", "#1D5FA8", "#3E4C59", "#1C6440", "#8A3B00"];
+const AVATAR_COLORS = ["#D74100", "#422C88", "#0C55B8", "#4B4D4F", "#007000", "#A32A00", "#00548C"];
 export function avatarColor(id: string) {
   let h = 0;
   for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;

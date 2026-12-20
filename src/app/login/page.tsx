@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signIn } from "./actions";
+import { BrandMark } from "@/components/BrandMark";
 import { SubmitButton } from "@/components/SubmitButton";
 import { getCurrentProfile, homeFor } from "@/lib/auth";
 
@@ -19,13 +20,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <div className="auth-wrap">
       <div className="card auth-card stack">
-        <div className="row-c">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F5C63" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="4" />
-            <path d="M8 12l3 3 5-6" />
-          </svg>
-          <h1 style={{ fontSize: 22 }}>Team Tracker</h1>
+        <div className="auth-brand">
+          <BrandMark large />
         </div>
+        <h1 className="auth-title">Sign in</h1>
         <p className="muted">Sign in with the email and password your admin gave you.</p>
         {error ? <div role="alert" className="flash err">{error}</div> : null}
         <form action={signIn} className="stack-sm">

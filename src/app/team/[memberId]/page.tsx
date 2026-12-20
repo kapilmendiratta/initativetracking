@@ -247,7 +247,7 @@ function NotesTab({ member, notes, year, back, first }: { member: Profile; notes
           {n.projects ? <p className="small"><strong>Projects:</strong> {n.projects}</p> : null}
           <p className="pre">{n.topics}</p>
           {n.action_items ? <p className="small pre"><strong>Action items:</strong> {n.action_items}</p> : null}
-          {n.member_comment ? <p className="small pre" style={{ background: "#f4f6f8", padding: 10, borderRadius: 8 }}><strong>{first}&apos;s comment:</strong> {n.member_comment}</p> : null}
+          {n.member_comment ? <p className="small pre" style={{ background: "var(--bg)", padding: 10, borderRadius: 8 }}><strong>{first}&apos;s comment:</strong> {n.member_comment}</p> : null}
           <details className="inline">
             <summary className="btn2">Edit</summary>
             <form action={updateOneOnOne} className="stack-sm">
