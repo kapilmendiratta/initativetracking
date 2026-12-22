@@ -5,6 +5,12 @@ import { avatarColor, initials } from "@/lib/format";
 import { signOut } from "@/app/login/actions";
 import { BrandMark } from "./BrandMark";
 
+// Shared lists: everyone with a login sees these.
+const OPS_NAV = [
+  { href: "/critical-issues", label: "Critical issues" },
+  { href: "/bugs", label: "Known bugs" },
+];
+
 const NAV: Record<Profile["role"], { href: string; label: string }[]> = {
   admin: [{ href: "/admin", label: "Managers & teams" }],
   manager: [
@@ -41,7 +47,7 @@ export function AppShell({ me, active, children }: { me: Profile; active: string
               <div className="tiny muted">{me.job_title || ROLE_LABEL[me.role]}</div>
             </div>
           </div>
-          {NAV[me.role].map((n) => (
+          {[...NAV[me.role], ...OPS_NAV].map((n) => (
             <Link key={n.href} href={n.href} aria-current={active === n.href ? "page" : undefined}>
               {n.label}
             </Link>
