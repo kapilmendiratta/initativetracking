@@ -15,7 +15,7 @@ Setup takes about 20 minutes and has four parts: Supabase, GitHub, Vercel, then 
 ## 1. Set up Supabase (database and logins)
 
 1. Go to <https://supabase.com>, sign in and click **New project**. Pick a name (for example `team-tracker`), set a database password (save it somewhere safe) and choose a region near your team. Wait for the project to finish setting up.
-2. **Create the tables.** In the left menu open **SQL Editor**, click **New query**, open the file `supabase/migrations/0001_init.sql` from this folder, copy all of it, paste it in, and click **Run**. You should see "Success. No rows returned". Then do the same with `supabase/migrations/0002_usernames.sql` (it adds usernames for signing in).
+2. **Create the tables.** In the left menu open **SQL Editor**, click **New query**, open the file `supabase/migrations/0001_init.sql` from this folder, copy all of it, paste it in, and click **Run**. You should see "Success. No rows returned". Then do the same with `supabase/migrations/0002_usernames.sql` (it adds usernames for signing in) and `supabase/migrations/0003_bugs_and_critical_issues.sql` (it adds the Known bugs and Critical issues lists).
 3. **Turn off public sign-up.** Only the admin should create logins. Open **Authentication > Sign In / Providers** and switch off **Allow new users to sign up**. Leave the **Email** provider on.
 4. **Create your admin login.**
    1. Open **Authentication > Users**, click **Add user > Create new user**, enter your email and a password, tick **Auto Confirm User**, and click **Create user**.
@@ -87,6 +87,7 @@ The admin can also change anyone's name, job title, username or email with **Edi
 | 1:1 notes | No | Write for own team | Read and comment |
 | Training and recommendations | No | Write for own team | Read and update progress |
 | Leadership highlights and report | No | Their own team's | Sees a ★ on their activity |
+| Known bugs, critical issues | View, add, update, delete, give update rights to anyone | View, add, update, delete, give update rights to own team | View; add and update if given rights |
 | Ratings | **No** | **Their own team's only** | **Never** |
 
 These rules are enforced in the database itself (row level security), not just hidden on screen, so a team member can't reach ratings even with technical tricks. When a team member moves to a new manager, their past activities, 1:1 notes, training and ratings move with them and the old manager loses access. Deactivated people can't sign in, and their records are kept.
@@ -109,6 +110,9 @@ To change a file after the first upload: open it on GitHub, click the pencil ico
 ```
 supabase/migrations/0001_init.sql   Database tables and access rules (run once in Supabase)
 supabase/migrations/0002_usernames.sql  Usernames for sign-in (run once, after 0001)
+supabase/migrations/0003_bugs_and_critical_issues.sql  Shared bug and critical issue lists (run once, after 0002)
+src/lib/ops.ts                      Issue Type choices
+src/app/bugs/, src/app/critical-issues/  The two shared lists
 src/lib/constants.ts                Categories, rating scale and other lists
 src/app/admin/                      Admin portal
 src/app/team/                       Manager pages: team, member profile, leadership report
