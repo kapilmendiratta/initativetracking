@@ -5,8 +5,9 @@ import { avatarColor, initials } from "@/lib/format";
 import { signOut } from "@/app/login/actions";
 import { BrandMark } from "./BrandMark";
 
-// Shared lists: everyone with a login sees these.
+// Shared pages: everyone with a login sees these.
 const OPS_NAV = [
+  { href: "/roster", label: "Roster & leave" },
   { href: "/critical-issues", label: "Critical issues" },
   { href: "/bugs", label: "Known bugs" },
 ];
